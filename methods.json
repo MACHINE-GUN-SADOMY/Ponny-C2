@@ -1,0 +1,48 @@
+{
+  "methods": [
+    {
+      "name_method": "tcp",
+      "layer": "L4",
+      "type": "simulated",
+      "api": null,
+      "api_key": null,
+      "default_port": 80,
+      "default_time": 30,
+      "enabled": true,
+      "description": "Chequeo TCP autorizado/simulado"
+    },
+    {
+      "name_method": "udp",
+      "layer": "L4",
+      "type": "simulated",
+      "api": null,
+      "api_key": null,
+      "default_port": 53,
+      "default_time": 30,
+      "enabled": true,
+      "description": "Chequeo UDP autorizado/simulado"
+    },
+    {
+      "name_method": "http",
+      "layer": "L7",
+      "type": "http",
+      "api": "https://httpbin.org/post",
+      "api_key": "API_KEY_TEST",
+      "default_port": 443,
+      "default_time": 30,
+      "enabled": true,
+      "description": "Check HTTP autorizado usando requests"
+    },
+    {
+      "name_method": "ssh",
+      "layer": "L4",
+      "type": "ssh",
+      "api": null,
+      "api_key": null,
+      "default_port": 22,
+      "default_time": 30,
+      "enabled": true,
+      "description": "Check SSH autorizado usando Paramiko"
+    }
+  ]
+}

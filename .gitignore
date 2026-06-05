@@ -1,0 +1,5 @@
+data/cnc_host_key
+data/*.db
+__pycache__/
+*.pyc
+.venv/
