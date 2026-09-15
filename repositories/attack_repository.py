@@ -5,7 +5,7 @@ from models.attack import Attack
 class AttackRepository:
 
     def save(self, attack: Attack) -> int:
-        """Guarda un attack y retorna su ID generado."""
+        """Saves an attack and returns its generated ID."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -28,7 +28,7 @@ class AttackRepository:
         return attack_id
 
     def find_all(self) -> list:
-        """Retorna todos los attacks guardados."""
+        """Returns all saved attacks."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM attacks ORDER BY created_at DESC")
@@ -37,7 +37,7 @@ class AttackRepository:
         return [self._row_to_attack(r) for r in rows]
 
     def find_by_user(self, user_id: int) -> list:
-        """Retorna attacks de un usuario específico."""
+        """Returns attacks of a specific user."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -48,8 +48,22 @@ class AttackRepository:
         conn.close()
         return [self._row_to_attack(r) for r in rows]
 
+    def get_last_attack(self, user_id: int) -> Attack:
+        """Returns the most recent attack of a specific user."""
+        conn = db_manager.get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT * FROM attacks WHERE user_id = ? ORDER BY created_at DESC LIMIT 1",
+            (user_id,)
+        )
+        row = cursor.fetchone()
+        conn.close()
+        if row:
+            return self._row_to_attack(row)
+        return None
+
     def update_status(self, attack_id: int, status: str):
-        """Actualiza el estado de un attack."""
+        """Updates the status of an attack."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -68,5 +82,6 @@ class AttackRepository:
             layer=row["layer"],
             status=row["status"],
             user_id=row["user_id"],
-            attack_id=row["id"]
+            attack_id=row["id"],
+            created_at=row["created_at"]
         )

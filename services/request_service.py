@@ -1,9 +1,9 @@
 """
 services/request_service.py
-Backend HTTP para métodos type="http".
+HTTP backend for methods type="http".
 
-Envía POST a method.api con los datos del attack.
-api_key va en header Authorization si está configurada — nunca se loguea ni imprime.
+Sends POST to method.api with the attack data.
+api_key goes in the Authorization header if configured — never logged or printed.
 """
 
 import requests
@@ -13,17 +13,16 @@ from models.methods import Method
 
 class RequestService:
 
-    def execute_attack(self, method: Method, attack: Attack) -> dict:
-        if not method.api:
-            print(f"[HTTP] No hay API configurada para el método '{method.name_method}'.")
+    def execute_attack(self, method: Method, attack: Attack, api_base_url: str, api_key: str) -> dict:
+        if not api_base_url:
             return {"status": "error", "message": "no_api_configured"}
 
         headers = {"Content-Type": "application/json"}
-        if method.api_key:
-            headers["Authorization"] = f"Bearer {method.api_key}"
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
 
         payload = {
-            "name_method": attack.name_method,
+            "name_method": method.api_name,  # Send the real API method name
             "target": attack.target,
             "port": attack.port,
             "time": attack.time,
@@ -32,22 +31,18 @@ class RequestService:
 
         try:
             response = requests.post(
-                method.api,
+                api_base_url,
                 json=payload,
                 headers=headers,
                 timeout=attack.time or 10
             )
-            print(f"[HTTP] {method.name_method} -> {attack.target} -> {response.status_code}")
             return {"status": "completed", "message": f"http_{response.status_code}"}
 
         except requests.exceptions.ConnectionError:
-            print(f"[HTTP] No se pudo conectar al API.")
             return {"status": "error", "message": "connection_error"}
 
         except requests.exceptions.Timeout:
-            print(f"[HTTP] Timeout.")
             return {"status": "error", "message": "timeout"}
 
-        except Exception as e:
-            print(f"[HTTP] Error: {e}")
+        except Exception:
             return {"status": "error", "message": "error"}

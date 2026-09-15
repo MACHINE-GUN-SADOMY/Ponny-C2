@@ -1,7 +1,7 @@
-# Archivo legacy no utilizado en el flujo actual.
+# Legacy file not used in the current flow.
 """
 repositories/command_repository.py
-Acceso directo a la tabla 'commands' en SQLite (legacy SSH commands).
+Direct access to the 'commands' table in SQLite (legacy SSH commands).
 """
 
 from database.database_manager import db_manager

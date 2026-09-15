@@ -1,6 +1,6 @@
 """
 models/log.py
-Representa un registro simple de acción en consola.
+Represents a simple console action log.
 """
 
 

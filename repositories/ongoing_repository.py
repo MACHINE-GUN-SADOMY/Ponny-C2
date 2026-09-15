@@ -1,7 +1,7 @@
 """
 repositories/ongoing_repository.py
-Acceso directo a la tabla 'ongoing' en SQLite.
-Registra acciones en curso asociadas a un user_id.
+Direct access to the 'ongoing' table in SQLite.
+Records ongoing actions associated with a user_id.
 """
 
 from database.database_manager import db_manager
@@ -11,7 +11,7 @@ from models.ongoing import Ongoing
 class OngoingRepository:
 
     def save(self, ongoing: Ongoing) -> int:
-        """Guarda una acción en curso y retorna su ID."""
+        """Saves an ongoing action and returns its ID."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -35,7 +35,7 @@ class OngoingRepository:
         return ongoing_id
 
     def find_by_user(self, user_id: int) -> list:
-        """Retorna acciones en curso de un usuario."""
+        """Returns ongoing actions of a user."""
         conn = db_manager.get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -45,6 +45,30 @@ class OngoingRepository:
         rows = cursor.fetchall()
         conn.close()
         return [self._row_to_ongoing(r) for r in rows]
+
+    def count_by_user(self, user_id: int) -> int:
+        """Returns the number of active ongoing attacks for a user."""
+        conn = db_manager.get_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT time, created_at FROM ongoing WHERE user_id = ? AND status != 'completed' AND status != 'error'",
+            (user_id,)
+        )
+        rows = cursor.fetchall()
+        conn.close()
+        
+        from datetime import datetime, timezone
+        active_count = 0
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        for row in rows:
+            try:
+                created_at = datetime.strptime(row["created_at"], "%Y-%m-%d %H:%M:%S")
+                if (now - created_at).total_seconds() < row["time"]:
+                    active_count += 1
+            except Exception:
+                # If parsing fails or similar, assume it's active to be safe or ignore
+                pass
+        return active_count
 
     def find_all(self) -> list:
         conn = db_manager.get_connection()

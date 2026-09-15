@@ -8,10 +8,10 @@ class OnlineService:
         try:
             sock = socket.create_connection((host, port), timeout=timeout)
             sock.close()
-            return Online(host=host, port=port, is_online=True, message="Puerto accesible.")
+            return Online(host=host, port=port, is_online=True, message="Port accessible.")
         except socket.timeout:
-            return Online(host=host, port=port, is_online=False, message="Timeout: sin respuesta.")
+            return Online(host=host, port=port, is_online=False, message="Timeout: no response.")
         except ConnectionRefusedError:
-            return Online(host=host, port=port, is_online=False, message="Conexión rechazada.")
+            return Online(host=host, port=port, is_online=False, message="Connection refused.")
         except Exception as e:
             return Online(host=host, port=port, is_online=False, message=str(e))

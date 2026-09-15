@@ -8,7 +8,8 @@ class Attack:
         layer: str,
         status: str = "pending",
         user_id: int = None,
-        attack_id: int = None
+        attack_id: int = None,
+        created_at: str = None
     ):
         self.id = attack_id
         self.user_id = user_id
@@ -18,6 +19,7 @@ class Attack:
         self.time = time
         self.layer = layer
         self.status = status    # "pending" | "running" | "completed" | "error"
+        self.created_at = created_at
 
     def __str__(self):
         return (

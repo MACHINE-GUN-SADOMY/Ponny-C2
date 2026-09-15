@@ -1,4 +1,4 @@
-# Archivo legacy no utilizado en el flujo actual.
+# Legacy file not used in the current flow.
 class SSHLog:
     def __init__(self, command: str, output: str, status: str = "ok", user_id: int = None, log_id: int = None):
         self.id = log_id

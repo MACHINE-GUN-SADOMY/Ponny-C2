@@ -1,4 +1,4 @@
-# Archivo legacy no utilizado en el flujo actual. Usa 'url' (concepto obsoleto).
+# Legacy file not used in the current flow. Uses 'url' (obsolete concept).
 class RequestLog:
     def __init__(self, method: str, url: str, status_code: int = None, response_body: str = "", log_id: int = None):
         self.id = log_id

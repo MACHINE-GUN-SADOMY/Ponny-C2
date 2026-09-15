@@ -1,7 +1,7 @@
-# Archivo legacy no utilizado en el flujo actual.
+# Legacy file not used in the current flow.
 """
 repositories/request_repository.py
-Alias de conveniencia para request_logs — delega en LogRepository (legacy).
+Convenience alias for request_logs — delegates to LogRepository (legacy).
 """
 
 from repositories.log_repository import LogRepository

@@ -1,7 +1,7 @@
-# Archivo legacy no utilizado en el flujo actual.
+# Legacy file not used in the current flow.
 """
 services/command_service.py
-Maneja el registro y consulta de comandos SSH predefinidos (legacy).
+Manages the registration and querying of predefined SSH commands (legacy).
 """
 
 from models.command import Command
@@ -14,16 +14,16 @@ class CommandService:
         self._seed_defaults()
 
     def _seed_defaults(self):
-        """Inserta comandos por defecto si la tabla está vacía."""
+        """Inserts default commands if the table is empty."""
         existing = self._repo.find_all()
         if not existing:
             defaults = [
-                Command("whoami",    "whoami",          "Usuario actual del servidor"),
-                Command("uptime",    "uptime",           "Tiempo encendido del servidor"),
-                Command("diskspace", "df -h",            "Espacio en disco"),
-                Command("memory",   "free -m",          "Uso de memoria RAM"),
-                Command("listdir",  "ls -la",           "Listar directorio actual"),
-                Command("procesos", "ps aux --no-header | head -10", "Primeros 10 procesos"),
+                Command("whoami",    "whoami",          "Current server user"),
+                Command("uptime",    "uptime",           "Server uptime"),
+                Command("diskspace", "df -h",            "Disk space"),
+                Command("memory",   "free -m",          "RAM memory usage"),
+                Command("listdir",  "ls -la",           "List current directory"),
+                Command("procesos", "ps aux --no-header | head -10", "First 10 processes"),
             ]
             for cmd in defaults:
                 self._repo.save(cmd)

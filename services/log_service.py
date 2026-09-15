@@ -1,4 +1,4 @@
-"""Consulta el historial de logs. El display lo maneja la vista."""
+"""Queries log history. The display is handled by the view."""
 
 from repositories.log_repository import LogRepository
 

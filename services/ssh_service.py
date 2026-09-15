@@ -1,20 +1,20 @@
 """
 services/ssh_service.py
-Backend SSH para métodos type="ssh".
+SSH backend for methods type="ssh".
 
-Modelo de autenticación en dos capas:
-  Capa 1 — SQLite (CNC):
-    El usuario que ejecuta .ssh debe existir en la tabla users del CNC.
-    Esto se valida en menu_view ANTES de llamar a este servicio.
-    SQLite decide quién puede intentar un probe SSH desde el CNC.
+Two-layer authentication model:
+  Layer 1 — SQLite (CNC):
+    The user executing .ssh must exist in the CNC users table.
+    This is validated in menu_view BEFORE calling this service.
+    SQLite decides who can attempt an SSH probe from the CNC.
 
-  Capa 2 — OpenSSH del servidor destino:
-    Paramiko intenta conectar a target:port con las credenciales ingresadas.
-    El servidor SSH del sistema operativo destino decide si acepta o rechaza.
-    SQLite no controla la autenticación del servidor remoto.
+  Layer 2 — Target server OpenSSH:
+    Paramiko attempts to connect to target:port with the entered credentials.
+    The target OS SSH server decides whether to accept or reject.
+    SQLite does not control remote server authentication.
 
-Si el usuario existe en SQLite pero el servidor remoto lo rechaza
-→ "Usuario autorizado en DB, pero rechazado por el servidor SSH destino."
+If the user exists in SQLite but the remote server rejects them
+→ "User authorized in DB, but rejected by the target SSH server."
 """
 
 import paramiko
@@ -45,9 +45,9 @@ class SSHService:
             return {"status": "completed", "message": "ssh_connected"}
 
         except paramiko.AuthenticationException:
-            # El servidor SSH respondió pero rechazó las credenciales.
-            # El usuario estaba autorizado en DB; el rechazo es del servidor remoto.
-            msg = "Usuario autorizado en DB, pero rechazado por el servidor SSH destino."
+            # The SSH server responded but rejected the credentials.
+            # The user was authorized in the DB; the rejection is from the remote server.
+            msg = "User authorized in DB, but rejected by the target SSH server."
             print(f"[SSH] {attack.target}:{attack.port} -> {msg}")
             return {"status": "error", "message": "auth_rejected_by_target"}
 
